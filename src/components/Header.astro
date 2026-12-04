@@ -120,6 +120,13 @@ const links = [
     box-shadow: 0 10px 40px rgba(10, 13, 19, 0.08);
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
+  /* Met backdrop-filter wordt de header het ankerpunt van het vaste mobiele menu,
+     en dan is dat menu 0px hoog. Zolang het menu open is dus geen blur. */
+  header[data-menu-open="true"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transition: none;
+  }
   header[data-solid="true"] .nav-link { color: var(--color-ink-500); }
   header[data-solid="true"] .nav-link:hover { color: var(--color-primary); }
   header[data-solid="true"] .nav-link:hover span { transform: scaleX(1); }
@@ -163,6 +170,7 @@ const links = [
       close.classList.toggle('hidden', !isOpen);
       menuBtn.setAttribute('aria-expanded', isOpen);
       document.body.style.overflow = isOpen ? 'hidden' : '';
+      header.dataset.menuOpen = isOpen ? 'true' : 'false';
     }
     menuBtn?.addEventListener('click', () => toggleMenu());
     document.addEventListener('click', (e) => {
